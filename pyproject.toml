@@ -24,3 +24,6 @@ rationai-mlkit = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/
 
 [dependency-groups]
 dev = ["mypy", "ruff"]
+
+[tool.ruff.lint]
+extend-select = ["ASYNC"]
