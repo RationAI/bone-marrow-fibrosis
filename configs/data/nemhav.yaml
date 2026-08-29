@@ -1,11 +1,10 @@
-name: nemhav_bone_marrow
-paths:
-  slides: ${data_path}
-mlflow_uris:
-  dataframe: null
-  tissue_masks: null
-  qc_masks: null
+defaults:
+  - _self_
 
-# Detected during sample exploration (22 slides, August 2026):
-# vendor=mirax, mpp_x=0.1766, objective=20x, levels=10, staining=H&E
-# labels: KD<num>_MF<grade> or KD<num>_MF<low>-MF<high>
+metadata_table: "mlflow-artifacts:/147/0b44ce6f22794e6ebdc61541a0f1813a/artifacts/nemhav_bone_marrow.csv"
+
+data_name: "NEMHAV Bone Marrow"
+
+# Zistené pri explorácii vzorky (22 skiel, august 2026):
+#   vendor=mirax, mpp_x=0.1766, objective=20x, levels=10, staining=H&E
+#   labely: KD<num>_MF<grade> alebo KD<num>_MF<low>-MF<high>
