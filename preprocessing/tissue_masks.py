@@ -3,6 +3,8 @@ from tempfile import TemporaryDirectory
 from typing import cast
 
 import hydra
+import mlflow
+import pandas as pd
 import pyvips
 import ray
 from omegaconf import DictConfig
@@ -28,7 +30,8 @@ def process_slide(slide_path: Path, level: int, output_path: Path) -> None:
 @hydra.main(config_path="../configs", config_name="preprocessing", version_base=None)
 @autolog
 def main(config: DictConfig, logger: MLFlowLogger) -> None:
-    slides_path: list[Path] = ...  # Load slide paths
+    df = pd.read_csv(mlflow.artifacts.download_artifacts(config.data.metadata_table))
+    slides_path = [Path(path) for path in df["slide_path"]]
 
     with TemporaryDirectory() as output_dir:
         process_items(

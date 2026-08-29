@@ -1,6 +1,21 @@
 # @package _global_
 
-output_path: ${data_path}/qc_masks
+request_timeout: 18000
+max_concurrent: 5
+
+# Field names follow rationai.types.SlideCheckConfig; note that the FN Brno
+# config predates a rename (check_blur -> check_focus, subsample_masks dropped).
+qc_parameters:
+  mask_level: 3
+  sample_level: 1
+  check_residual: True
+  check_folding: True
+  check_focus: True
+  wb_correction: True
+
+base_url: http://rayservice-qc-update-trial-serve-svc.rationai-jobs-ns:8000/
+output_path: ${project_path}/qc_masks/${data.data_name}
 
 metadata:
   run_name: QC Masks ${data.data_name}
+  hyperparams: ${qc_parameters}
