@@ -39,7 +39,7 @@ def main(config: DictConfig, logger: MLFlowLogger) -> None:
 
     slides: list[str] = ...  # Load slide paths
 
-    with tempfile.TemporaryDirectory(prefix="qc_", dir=config.project_dir) as tmp_dir:
+    with tempfile.TemporaryDirectory(prefix="qc_", dir=config.project_path) as tmp_dir:
         asyncio.run(
             qc_main(
                 Path(tmp_dir).absolute().as_posix(),

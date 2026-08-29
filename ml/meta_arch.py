@@ -18,7 +18,7 @@ class MetaArch(LightningModule):
             prefix="validation/",
         )
 
-        self.test_mterics = self.val_metrics.clone(prefix="test/")
+        self.test_metrics = self.val_metrics.clone(prefix="test/")
 
     def forward(self, x: Input) -> Outputs:
         features = self.backbone(x)

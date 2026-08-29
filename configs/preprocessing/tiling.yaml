@@ -5,7 +5,7 @@ tile_size: ???
 stride: ???
 
 metadata:
-  run_name: Tiling ${dataset.name}
+  run_name: Tiling ${data.data_name}
   description: ???
   hyperparams:
     tile_size: ${tile_size}

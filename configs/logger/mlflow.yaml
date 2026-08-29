@@ -3,3 +3,4 @@ experiment_name: ${metadata.experiment_name}
 run_name: ${metadata.run_name}
 tags:
   mlflow.note.content: ${metadata.description}
+  mlflow.user: ${metadata.user}

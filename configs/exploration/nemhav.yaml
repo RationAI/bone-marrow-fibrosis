@@ -1,0 +1,11 @@
+# @package _global_
+
+defaults:
+  - /base
+  - _self_
+
+data_dir: ${data_path}
+
+metadata:
+  run_name: NEMHAV Bone Marrow Data
+  description: NEMHAV Bone Marrow Data

@@ -3,4 +3,4 @@
 output_path: ${data_path}/qc_masks
 
 metadata:
-  run_name: QC Masks ${dataset.name}
+  run_name: QC Masks ${data.data_name}

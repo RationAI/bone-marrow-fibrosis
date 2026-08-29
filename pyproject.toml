@@ -1,7 +1,7 @@
 [project]
-name = "project-name"
+name = "bone-marrow-fibrosis"
 version = "0.1.0"
-authors = []
+authors = [{ name = "Adryana Kachalavová", email = "a.kachalavova@gmail.com" }]
 requires-python = ">=3.12,<3.14"
 readme = "README.md"
 license = { file = "LICENSE" }
