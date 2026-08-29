@@ -5,7 +5,7 @@ max_concurrent: 8
 mlflow_artifact_path: tissue_masks
 
 metadata:
-  run_name: Tissue Masks ${dataset.name}
+  run_name: Tissue Masks ${data.name}
   hyperparams:
     level: ${level}
 

@@ -1,0 +1,11 @@
+name: nemhav_bone_marrow
+paths:
+  slides: ${data_path}
+mlflow_uris:
+  dataframe: null
+  tissue_masks: null
+  qc_masks: null
+
+# Detected during sample exploration (22 slides, August 2026):
+# vendor=mirax, mpp_x=0.1766, objective=20x, levels=10, staining=H&E
+# labels: KD<num>_MF<grade> or KD<num>_MF<low>-MF<high>
