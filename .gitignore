@@ -180,3 +180,13 @@ lightning_logs/
 
 # Project
 /data
+
+# Hydra run outputs — logged to MLflow, not to git
+outputs/
+multirun/
+
+# Data and derived artefacts — never commit
+# (manifests link pseudonymised identifiers to diagnoses)
+*.csv
+manifest*
+tissue_masks_check/
