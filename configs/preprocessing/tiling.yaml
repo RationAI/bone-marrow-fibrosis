@@ -1,13 +1,23 @@
 # @package _global_
 
-mlflow_artifact_path: tiling
-tile_size: ???
-stride: ???
+# Native resolution of the NEMHAV slides is 0.1766 um/px; 0.3532 is level 1,
+# i.e. a clean power-of-two downsample with no resampling. ratiopath resolves
+# the requested mpp to the closest pyramid level, so this value is what it
+# actually uses. A 512 px tile covers 181 x 181 um.
+# TODO: confirm the target resolution with the pathologist.
+mpp: 0.3532
+batch_size: 4096
+tile_extent: 512
+stride: 256
+
+roi:
+  full: [0, 0, 512, 512]
+  half: [128, 128, 384, 384]
 
 metadata:
   run_name: Tiling ${data.data_name}
-  description: ???
+  description: Tiling at ${mpp} um/px, ${tile_extent} px tiles, stride ${stride}
   hyperparams:
-    tile_size: ${tile_size}
+    mpp: ${mpp}
+    tile_extent: ${tile_extent}
     stride: ${stride}
-

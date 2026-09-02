@@ -2,6 +2,8 @@ defaults:
   - _self_
 
 metadata_table: "mlflow-artifacts:/147/0b44ce6f22794e6ebdc61541a0f1813a/artifacts/nemhav_bone_marrow.csv"
+tissue_masks_uri: "mlflow-artifacts:/147/976f91e892254105913aba905898a38d/artifacts/tissue_masks"
+qc_masks_uri: null  # QC service unavailable, see HEM-A-1
 
 data_name: "NEMHAV Bone Marrow"
 

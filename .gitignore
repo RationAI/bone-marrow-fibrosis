@@ -190,3 +190,6 @@ multirun/
 *.csv
 manifest*
 tissue_masks_check/
+
+# Tiling scratch
+dummy_wsi.tiff
