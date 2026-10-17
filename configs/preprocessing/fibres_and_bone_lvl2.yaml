@@ -1,0 +1,43 @@
+# @package _global_
+
+use_case: Bone and Fibre Descriptors Level ${params.level}
+metadata:
+  experiment_name: HEM Bone Marrow Fibrosis
+  run_name: bone-fibres-level${params.level}
+  description: Level ${params.level} with resolution-aware morphology and tile diagnostics
+  user: adryana-kachalavova
+logger:
+  tags:
+    mlflow.user: ${metadata.user}
+data:
+  data_name: NEMHAV Bone Marrow
+out_dir: outputs/bone_fibres_level${params.level}
+save_clean_fibres_png: true # Save binary masks locally and upload each PNG to MLflow
+num_workers: 10
+tile_limit: 20 # Test run; null = all tiles passing the input filter
+input_min_tissue_fraction: 0.05 # null disables the parquet prefilter
+tiles_uri: "mlflow-artifacts:/147/a91c5ee4d6e84b02a5ef153b85d73281/artifacts/NEMHAV Bone Marrow/tiles.parquet"
+slides_uri: "mlflow-artifacts:/147/a91c5ee4d6e84b02a5ef153b85d73281/artifacts/NEMHAV Bone Marrow/slides.parquet"
+
+params:
+  level: 2 # OpenSlide pyramid level (0 is full resolution)
+  coordinate_level: 0 # Coordinate system of x/y in tiles.parquet
+  coordinate_origin: top_left # ratiopath.grid_tiles outputs tile upper-left corners
+  size: null # Preserve the physical field of the 2048 px level-0 tiling
+  # Output size = reference_size / actual level downsample (rounded).
+  reference_size: 2048
+  reference_level: 0 # Original supplied script actually read level 0
+  # ORIGINAL pixel parameters. Script scales lengths by q and areas by q^2,
+  # where q = level_downsamples[level] / level_downsamples[reference_level].
+  # Do not manually divide these values again.
+  box_diagonal: 30
+  bone_radius: 80
+  max_reconstruction_dist_px: 25
+  min_bone_size_px: 2000
+  min_area_px: 15
+  nbins: 1024
+  marker_th: 0.25
+  mask_th: 0.15
+  nucleus_um: 10.0
+  fixed_roundness: 0.60
+  min_valid_tissue_fraction: 0.01

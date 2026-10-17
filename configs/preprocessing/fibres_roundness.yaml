@@ -1,0 +1,45 @@
+# @package _global_
+
+# xOpat coordinates are canvas coordinates and mark the centre of the patch,
+# confirmed by rendering all four origin and anchor combinations side by side.
+size: 2048
+box_diagonal: 30
+nbins: 1024
+
+# Radius of the per-component closing. disk() takes a radius, so half a
+# nucleus diameter is an element the size of a whole nucleus: it fills the
+# bays between touching nuclei and leaves a straight fibre alone. Left null,
+# it is derived from nucleus_um and the slide's mpp; set it directly to sweep.
+smooth_px: null
+nucleus_um: 10.0        # ~57 px at 0.1766 um/px
+
+max_roundness: 0.2
+min_area_px: 0
+
+out_dir: ${hydra:runtime.output_dir}/masks
+
+# MF2 left out for now: every candidate window found so far runs across bone
+# or a dense collagen band, which would drive the Yen threshold on its own.
+crops:
+  - stem: KD78_MF1
+    x: 55464
+    y: 97341
+  - stem: KD162_MF3
+    x: 84711
+    y: 100126
+
+metadata:
+  run_name: Fibres roundness ${max_roundness} ${data.data_name}
+  description: |
+    Fibre masks by roundness filtering on the two extreme grades, MF1 and MF3.
+    Closing radius is a whole nucleus, an order of magnitude above the
+    smooth_px = 2 used in the earlier sweep, so the roundness threshold is
+    not comparable with the one chosen there.
+  hyperparams:
+    size: ${size}
+    box_diagonal: ${box_diagonal}
+    nbins: ${nbins}
+    smooth_px: ${smooth_px}
+    nucleus_um: ${nucleus_um}
+    max_roundness: ${max_roundness}
+    min_area_px: ${min_area_px}

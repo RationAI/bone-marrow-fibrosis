@@ -1,0 +1,33 @@
+# @package _global_
+# Complete report settings, based on the previously working MLflow config.
+overlay_dir: /mnt/projects/bone_marrow_fibrosis/fibres_slide_overlay_lvl1/KD115_MF2-MF3
+# For a new export, override overlay_dir with its printed Output directory.
+reporter:
+  save:
+    _target_: report.save.MLFlowReportStorer
+    artifact_path: report.html
+    metadata: ${metadata}
+  title: KD115_MF2-MF3 - clean fibres at level 1
+  background:
+    _target_: report.masks.BasicImageRetriever
+    source_dir: ${overlay_dir}/patch
+    globs: ['KD115_MF2-MF3.tiff']
+    layer_name: Original level 1
+  mask_retrievers:
+    - _target_: report.masks.BasicImageRetriever
+      source_dir: ${overlay_dir}/mask
+      globs: ['KD115_MF2-MF3.tiff']
+      layer_name: Clean fibres
+      shader_conf:
+        type: heatmap
+        color: '#00ff00'
+        opacity: 0.6
+  metrics_run_ids: []
+  template_asset_path: report_template.html
+metadata:
+  user: ${user}
+  experiment_name: HEM Bone Marrow Fibrosis
+  run_name: KD115_MF2-MF3 fibres level 1 xOpat report
+  description: Clean fibre overlay on the exported level-1 background.
+mlflow:
+  tracking_uri: http://mlflow.rationai-mlflow:5000/

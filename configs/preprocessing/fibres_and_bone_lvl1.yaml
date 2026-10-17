@@ -1,0 +1,55 @@
+# @package _global_
+
+use_case: Bone and Fibre Descriptors Level ${params.level}
+metadata:
+  experiment_name: HEM Bone Marrow Fibrosis
+  run_name: bone-fibres-level${params.level}-${slide_stem}
+  description: Hybrid COMBINED at level ${params.level}; diameter opening, Yen x1.25, per-component Crofton roundness
+  user: adryana-kachalavova
+logger:
+  tags:
+    mlflow.user: ${metadata.user}
+data:
+  data_name: NEMHAV Bone Marrow
+out_dir: outputs/bone_fibres_level${params.level}/${slide_stem}
+save_clean_fibres_png: true # Save binary masks locally and upload each PNG to MLflow
+num_workers: 10
+slide_stem: KD115_MF2-MF3 # Exact filename without extension
+tile_limit: 20 # Quick trial; null processes every stored tile for the selected slide
+input_min_tissue_fraction: null # Do not exclude stored tiles before processing
+tiles_uri: "mlflow-artifacts:/147/a91c5ee4d6e84b02a5ef153b85d73281/artifacts/NEMHAV Bone Marrow/tiles.parquet"
+slides_uri: "mlflow-artifacts:/147/a91c5ee4d6e84b02a5ef153b85d73281/artifacts/NEMHAV Bone Marrow/slides.parquet"
+
+params:
+  level: 1 # Read the first reduced-resolution OpenSlide pyramid level
+  coordinate_level: 0 # Coordinate system of x/y in tiles.parquet
+  coordinate_origin: top_left # ratiopath.grid_tiles outputs tile upper-left corners
+  size: null # Preserve the physical field of the 2048 px level-0 tiling
+  # Output size = reference_size / actual level downsample (rounded).
+  reference_size: 2048
+  reference_level: 0 # Original supplied script actually read level 0
+  # ORIGINAL pixel parameters. Script scales lengths by q and areas by q^2,
+  # where q = level_downsamples[level] / level_downsamples[reference_level].
+  # Do not manually divide these values again.
+  # Example ONLY for q=4 (actual q is read from each slide):
+  # size=512, diameter_threshold=8, bone_radius=20,
+  # max_reconstruction_dist_px=6, min_bone_size_px=125, min_area_px=1.
+  # Lengths use round; areas use ceil with a minimum of 1 pixel.
+  # Positive pre_opening_radius is clamped to >=1 processing pixel (approximation).
+  # Explicit smooth_px is in reference-level pixels and scales by q too.
+  # nucleus_um stays in micrometres; used for smoothing only if smooth_px=null.
+  # Intensity thresholds, nbins and roundness do not scale.
+  box_diagonal: 30 # diameter_opening threshold, NOT a disk diameter/radius
+  smooth_px: null # COMBINED: round(0.4 * nucleus_um / processing_mpp)
+  pre_opening_radius: 1 # Reference pixels; positive values remain >=1 processing pixel
+  yen_mult: 1.25 # COMBINED: multiply Yen estimated over ALL non-bone pixels
+  bone_radius: 80
+  max_reconstruction_dist_px: 25
+  min_bone_size_px: 2000
+  min_area_px: 15
+  nbins: 1024
+  marker_th: 0.25
+  mask_th: 0.15
+  nucleus_um: 10.0
+  fixed_roundness: 0.60
+  min_valid_tissue_fraction: 0.01

@@ -15,6 +15,8 @@ dependencies = [
     "rationai-tiling",
     "report",
     "ratiopath>=1.1.2",
+    "rationai-staining",
+    "report-fast[mlflow]",
 ]
 
 [project.optional-dependencies]
@@ -26,9 +28,15 @@ rationai-kube-jobs = { git = "ssh://git@gitlab.ics.muni.cz/rationai/infrastructu
 rationai-mlkit = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/libraries/mlkit.git" }
 rationai-tiling = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/libraries/tiling.git" }
 report = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/pipeline/report.git" }
+rationai-staining = { git = "https://gitlab.ics.muni.cz/rationai/digital-pathology/libraries/staining.git" }
+report-fast = { git = "https://github.com/RationAI/reporting.git" }
 
 [dependency-groups]
-dev = ["mypy", "ruff"]
+dev = [
+    "ipykernel>=7.3.0",
+    "mypy",
+    "ruff",
+]
 
 [tool.ruff.lint]
 extend-select = ["ASYNC"]

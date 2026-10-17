@@ -1,0 +1,8 @@
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD112_MF1.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD132_MF0-MF1.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD133_MF3.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD151_MF2.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD172_MF1.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD70_MF2.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD77_MF3.mrxs
+/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek/KD88_MF1.mrxs

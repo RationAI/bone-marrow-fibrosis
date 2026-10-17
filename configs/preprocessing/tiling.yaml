@@ -1,18 +1,21 @@
 # @package _global_
 
-# Native resolution of the NEMHAV slides is 0.1766 um/px; 0.3532 is level 1,
-# i.e. a clean power-of-two downsample with no resampling. ratiopath resolves
-# the requested mpp to the closest pyramid level, so this value is what it
-# actually uses. A 512 px tile covers 181 x 181 um.
-# TODO: confirm the target resolution with the pathologist.
-mpp: 0.3532
-batch_size: 4096
-tile_extent: 512
-stride: 256
+# Native resolution of the NEMHAV slides is 0.1766 um/px (Level 0)
+mpp: 0.1766
+
+# POZOR: Dlaždica 2048x2048 zaberá v RAM 16-násobne viac miesta ako 512x512.
+batch_size: 64
+
+# Veľkosť výrezu nastavená na našich overených 2048 px
+tile_extent: 2048
+
+# Krok posunu. Ak dáš 2048, dlaždice sa budú len dotýkať hranami (žiadny prekryv). 
+# 50% prekryv (aby sa predišlo orezaniu buniek na okraji), tak 1024.
+stride: 2048
 
 roi:
-  full: [0, 0, 512, 512]
-  half: [128, 128, 384, 384]
+  full: [0, 0, 2048, 2048]
+  half: [512, 512, 1536, 1536]
 
 metadata:
   run_name: Tiling ${data.data_name}

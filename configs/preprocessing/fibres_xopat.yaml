@@ -1,0 +1,31 @@
+# @package _global_
+# Complete report settings, based on the previously working MLflow config.
+reporter:
+  save:
+    _target_: report.save.MLFlowReportStorer
+    artifact_path: report.html
+    metadata: ${metadata}
+  title: KD112_MF1 - clean fibres at level 2
+  background:
+    _target_: report.masks.BasicImageRetriever
+    source_dir: /mnt/projects/bone_marrow_fibrosis/fibres_slide_overlay/KD112_MF1/patch
+    globs: ['KD112_MF1.tiff']
+    layer_name: Original level 2
+  mask_retrievers:
+    - _target_: report.masks.BasicImageRetriever
+      source_dir: /mnt/projects/bone_marrow_fibrosis/fibres_slide_overlay/KD112_MF1/mask
+      globs: ['KD112_MF1.tiff']
+      layer_name: Clean fibres
+      shader_conf:
+        type: heatmap
+        color: '#00ff00'
+        opacity: 0.6
+  metrics_run_ids: []
+  template_asset_path: report_template.html
+metadata:
+  user: ${user}
+  experiment_name: HEM Bone Marrow Fibrosis
+  run_name: KD112_MF1 fibres xOpat report
+  description: Clean fibre overlay on the exported level-2 background.
+mlflow:
+  tracking_uri: http://mlflow.rationai-mlflow:5000/

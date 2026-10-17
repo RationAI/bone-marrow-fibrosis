@@ -1,0 +1,31 @@
+metadata:
+  run_name: "Level 2 Pipeline Sweep"
+  description: "Testing FastBlue fibre extraction on Level 2 (downsampled 4x)."
+
+data_path: "/mnt/data/NEMHAV/bone_marrow/Havirov-Dolezilek"
+out_dir: "outputs/bone_fibres_level2"
+
+size: 2048
+nbins: 1024
+cell: 300
+nucleus_um: 10.0
+
+box_diagonal: 7             
+bone_radius: 20             
+max_reconstruction_dist_px: 6  
+min_bone_size_px: 125       
+min_area_px: 2              
+
+bone_marker_th_bright: 0.25
+bone_mask_th_bright: 0.15
+
+crops:
+  - stem: KD89_MF1
+    x: 107639
+    y: 85199
+  - stem: KD149_MF2-MF3
+    x: 61549
+    y: 78826
+  - stem: KD153_MF3
+    x: 78238
+    y: 270964

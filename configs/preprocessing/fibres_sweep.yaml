@@ -1,0 +1,33 @@
+# @package _global_
+
+stem: KD151_MF2
+x: 72000
+y: 189000
+size: 2048
+cell: 700
+nbins: 1024
+
+# Which parameter to sweep: diameter, solidity or roundness.
+sweep: diameter
+sweep_values: [30, 60, 114, 200, 300, 450]
+
+# Held fixed while sweeping solidity or roundness.
+box_diagonal: 40
+smooth_px: 2
+
+metadata:
+  run_name: Fibres ${sweep} sweep ${stem}
+  description: |
+    ${sweep} swept across ${sweep_values} on a single patch.
+    A nucleus is roughly 57 px at 0.1766 um/px, so 114 is the two-nucleus
+    equivalent Karel suggested as a starting point for the diameter.
+  hyperparams:
+    stem: ${stem}
+    x: ${x}
+    y: ${y}
+    size: ${size}
+    nbins: ${nbins}
+    sweep: ${sweep}
+    values: ${sweep_values}
+    box_diagonal: ${box_diagonal}
+    smooth_px: ${smooth_px}

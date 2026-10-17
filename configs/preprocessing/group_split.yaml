@@ -1,0 +1,12 @@
+# @package _global_
+
+test_size: 0.3
+target_column: "fibrosis"
+group_column: "case_id"
+use_case: Data Split
+
+metadata:
+  hyperparams:
+    test_size: ${test_size}
+    target_column: ${target_column}
+    group_column: ${group_column}

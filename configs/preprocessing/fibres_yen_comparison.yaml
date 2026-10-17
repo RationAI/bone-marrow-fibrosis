@@ -1,0 +1,18 @@
+# Coordinates and crop sizes are in level-0 pixels. Processing level and all
+# segmentation parameters come from fibres_and_bone_lvl1.yaml.
+coordinate_origin: top_left # Override with --coordinate-origin center if needed.
+default_size: 2048
+crops:
+  - stem: KD78_MF1
+    x: 55464
+    y: 97341
+    split: train
+  - stem: KD162_MF3
+    x: 84711
+    y: 100126
+    split: train
+  - stem: KD151_MF2
+    x: 72000
+    y: 189000
+    size: 2048
+    split: val

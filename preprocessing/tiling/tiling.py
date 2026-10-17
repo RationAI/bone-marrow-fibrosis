@@ -162,7 +162,12 @@ def tiling(
 def main(config: DictConfig, logger: Logger | None = None) -> None:
     # Not a tempfile: ray behaves oddly with temporary directories here.
     fallback = Path(".") / "dummy_wsi.tiff"
-    create_dummy_wsi(fallback)
+    create_dummy_wsi(
+        fallback,
+        mpp_x=config.mpp,
+        mpp_y=config.mpp,
+        tile_size=config.tile_extent
+    )
     df = pd.read_csv(mlflow.artifacts.download_artifacts(config.data.metadata_table))
 
     ctx = ray.data.DataContext.get_current()

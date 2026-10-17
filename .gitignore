@@ -193,3 +193,9 @@ tissue_masks_check/
 
 # Tiling scratch
 dummy_wsi.tiff
+
+# Local/generated artifacts
+report.html
+codex_output.md
+reportfast_migration_plan.md
+*.save
